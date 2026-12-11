@@ -1,23 +1,22 @@
 # Issues Priority List
 
-Active work queue only. Work top-to-bottom; dependencies are noted on each GitHub issue.
-
-Initial backlog (Tier 1) is the planned MVP sequence filed at project start.
+Active work queue only. Closed MVP issues are noted below for reference.
 
 ---
 
 ## Tier 1 — MVP (2026-12-11)
 
+_Implemented on `main` and deployed to GitHub Pages._
+
 | # | Status | Issue | Notes |
 |---|--------|-------|-------|
-| [#1](https://github.com/ZhannaM85/movie-advent-calendar/issues/1) | 🔲 Open | Scaffold Vite/React/TS/Tailwind app with GitHub Pages base | Foundation. |
-| [#4](https://github.com/ZhannaM85/movie-advent-calendar/issues/4) | 🔲 Open | Add EN/RU i18n and language toggle | Depends on #1. |
-| [#3](https://github.com/ZhannaM85/movie-advent-calendar/issues/3) | 🔲 Open | Curate English Dec 1–31 holiday movie calendar | Depends on #1. Content only. |
-| [#2](https://github.com/ZhannaM85/movie-advent-calendar/issues/2) | 🔲 Open | Curate Russian Dec 1–31 New Year movie calendar | Depends on #1. Content only. |
-| [#5](https://github.com/ZhannaM85/movie-advent-calendar/issues/5) | 🔲 Open | TMDB client with localStorage cache for posters and overviews | Depends on #1; uses #2/#3 data. |
-| [#7](https://github.com/ZhannaM85/movie-advent-calendar/issues/7) | 🔲 Open | Mobile-first calendar UI with today highlight | Depends on #2–#5. |
-| [#6](https://github.com/ZhannaM85/movie-advent-calendar/issues/6) | 🔲 Open | Movie detail sheet for each calendar day | Depends on #7. |
-| [#8](https://github.com/ZhannaM85/movie-advent-calendar/issues/8) | 🔲 Open | GitHub Pages deploy workflow and TMDB secret docs | Depends on #1; can parallelize with UI. |
+| [#1](https://github.com/ZhannaM85/movie-advent-calendar/issues/1) | ✅ Done | Scaffold Vite/React/TS/Tailwind app with GitHub Pages base | Vite + Tailwind + HashRouter + base path. |
+| [#4](https://github.com/ZhannaM85/movie-advent-calendar/issues/4) | ✅ Done | Add EN/RU i18n and language toggle | `react-i18next` + header toggle. |
+| [#3](https://github.com/ZhannaM85/movie-advent-calendar/issues/3) | ✅ Done | Curate English Dec 1–31 holiday movie calendar | Threads list seed. |
+| [#2](https://github.com/ZhannaM85/movie-advent-calendar/issues/2) | ✅ Done | Curate Russian Dec 1–31 New Year movie calendar | Russian holiday classics. |
+| [#5](https://github.com/ZhannaM85/movie-advent-calendar/issues/5) | ✅ Done | TMDB client with localStorage cache for posters and overviews | Client-side TMDB + cache. |
+| [#7](https://github.com/ZhannaM85/movie-advent-calendar/issues/7) | ✅ Done | Mobile-first calendar UI with today highlight | Grid + today spotlight. |
+| [#6](https://github.com/ZhannaM85/movie-advent-calendar/issues/6) | ✅ Done | Movie detail sheet for each calendar day | Sheet with overview + TMDB link. |
+| [#8](https://github.com/ZhannaM85/movie-advent-calendar/issues/8) | ✅ Done | GitHub Pages deploy workflow and TMDB secret docs | Actions deploy green; live URL in README. |
 
-### Intended order
-1 → (4 ∥ 3 ∥ 2 ∥ 5 ∥ 8) → 7 → 6
+Live: https://zhannam85.github.io/movie-advent-calendar/

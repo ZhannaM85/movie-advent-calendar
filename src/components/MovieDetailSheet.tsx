@@ -6,10 +6,16 @@ import type { CalendarLocale, ResolvedDay } from '../types/movie'
 interface MovieDetailSheetProps {
   day: ResolvedDay | null
   locale: CalendarLocale
+  isToday?: boolean
   onClose: () => void
 }
 
-export function MovieDetailSheet({ day, locale, onClose }: MovieDetailSheetProps) {
+export function MovieDetailSheet({
+  day,
+  locale,
+  isToday = false,
+  onClose,
+}: MovieDetailSheetProps) {
   const { t } = useTranslation()
 
   useEffect(() => {
@@ -52,12 +58,11 @@ export function MovieDetailSheet({ day, locale, onClose }: MovieDetailSheetProps
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-pine/10 bg-snow/95 px-4 py-3 backdrop-blur">
           <p className="text-sm font-semibold text-muted">
             {t('dayLabel', { day: day.entry.day })}
-            {day.entry.day === new Date().getDate() &&
-              new Date().getMonth() === 11 && (
-                <span className="ml-2 rounded-full bg-berry/15 px-2 py-0.5 text-berry">
-                  {t('today')}
-                </span>
-              )}
+            {isToday && (
+              <span className="ml-2 rounded-full bg-berry/15 px-2 py-0.5 text-berry">
+                {t('today')}
+              </span>
+            )}
           </p>
           <button
             type="button"

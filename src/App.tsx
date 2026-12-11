@@ -86,6 +86,7 @@ export default function App() {
       <MovieDetailSheet
         day={selected}
         locale={locale}
+        isToday={selectedDay != null && selectedDay === todayDay}
         onClose={() => setSelectedDay(null)}
       />
     </div>

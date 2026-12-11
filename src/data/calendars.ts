@@ -31,7 +31,7 @@ export const enCalendar: CalendarEntry[] = [
   { day: 27, tmdbQuery: 'Same Time Next Year', year: 1978, displayTitle: { en: 'Same Time, Next Year', ru: 'Через год в то же время' } },
   { day: 28, tmdbQuery: 'Home Alone', year: 1990, displayTitle: { en: 'Home Alone', ru: 'Один дома' } },
   { day: 29, tmdbQuery: 'Home Alone 2 Lost in New York', year: 1992, displayTitle: { en: 'Home Alone 2: Lost in New York', ru: 'Один дома 2: Затерянные в Нью-Йорке' } },
-  { day: 30, tmdbQuery: "New Year's Eve", year: 2011, displayTitle: { en: "New Year's Eve", ru: 'Старый Новый год' } },
+  { day: 30, tmdbQuery: "New Year's Eve", year: 2011, displayTitle: { en: "New Year's Eve", ru: 'Новый год' } },
   { day: 31, tmdbQuery: 'The Irony of Fate or Enjoy Your Bath', year: 1975, displayTitle: { en: 'The Irony of Fate', ru: 'Ирония судьбы, или С лёгким паром!' } },
 ]
 

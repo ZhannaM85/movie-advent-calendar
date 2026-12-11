@@ -2,7 +2,7 @@
 
 A small mobile-friendly December movie calendar with English and Russian curated lists. Posters and overviews come from [TMDB](https://www.themoviedb.org/).
 
-Live site (after Pages is enabled): `https://<your-github-user>.github.io/movie-advent-calendar/`
+Live site: https://zhannam85.github.io/movie-advent-calendar/
 
 ## Features
 
