@@ -43,7 +43,11 @@ export function DayCard({
       <button
         type="button"
         onClick={onOpen}
-        className="flex w-full flex-col text-left"
+        className={[
+          'flex w-full flex-col text-left transition-opacity duration-300',
+          // Dim poster and card copy when watched; the bauble stays a sibling at full strength.
+          watched ? 'opacity-60' : 'opacity-100',
+        ].join(' ')}
         aria-label={`${t('dayLabel', { day: day.entry.day })}: ${title}${watched ? ` (${t('watched')})` : ''}`}
       >
         <div className="relative aspect-[2/3] w-full overflow-hidden bg-frost">

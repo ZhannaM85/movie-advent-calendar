@@ -30,3 +30,4 @@ Live: https://zhannam85.github.io/movie-advent-calendar/
 | [#9](https://github.com/ZhannaM85/movie-advent-calendar/issues/9) | 🔍 Pending validation | Mark calendar movies as watched with Christmas-themed icon | Christmas bauble toggle; localStorage per locale. |
 | [#10](https://github.com/ZhannaM85/movie-advent-calendar/issues/10) | 🔍 Pending validation | Darker Christmassy background theme | Night forest + gold/berry glow; light text on dark cards. |
 | [#11](https://github.com/ZhannaM85/movie-advent-calendar/issues/11) | 🔍 Pending validation | Replace Russian calendar with curated New Year list | User list; Irony of Fate on Dec 31 only. |
+| [#12](https://github.com/ZhannaM85/movie-advent-calendar/issues/12) | 🔍 Pending validation | Dim movie card when marked as watched | Watched poster and card copy fade; bauble stays full strength. |
