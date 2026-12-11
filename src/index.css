@@ -3,14 +3,14 @@
 @theme {
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Source Sans 3", "Segoe UI", sans-serif;
-  --color-pine: #1f4d3a;
-  --color-pine-deep: #143528;
-  --color-frost: #e8f1f5;
-  --color-snow: #f7fafc;
-  --color-berry: #9b2c3a;
-  --color-gold: #c4a35a;
-  --color-ink: #1a2421;
-  --color-muted: #5a6b66;
+  --color-pine: #3f8a62;
+  --color-pine-deep: #071510;
+  --color-frost: #1a2c26;
+  --color-snow: #12201b;
+  --color-berry: #c44552;
+  --color-gold: #d4b56a;
+  --color-ink: #eef3ef;
+  --color-muted: #9aafa6;
 }
 
 @layer base {
@@ -23,10 +23,19 @@
     min-height: 100%;
     font-family: var(--font-body);
     color: var(--color-ink);
-    background:
-      radial-gradient(ellipse 120% 80% at 10% -20%, #dceaf0 0%, transparent 55%),
-      radial-gradient(ellipse 90% 60% at 100% 0%, #e4efe8 0%, transparent 50%),
-      linear-gradient(180deg, var(--color-frost) 0%, var(--color-snow) 45%, #eef4f1 100%);
+    background-color: #07140f;
+    background-image:
+      radial-gradient(ellipse 90% 55% at 15% -10%, rgba(196, 69, 82, 0.22) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 45% at 95% 5%, rgba(212, 181, 106, 0.16) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(63, 138, 98, 0.18) 0%, transparent 55%),
+      radial-gradient(1.5px 1.5px at 12% 18%, rgba(238, 243, 239, 0.55) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 28% 42%, rgba(238, 243, 239, 0.35) 0%, transparent 100%),
+      radial-gradient(1px 1px at 48% 12%, rgba(238, 243, 239, 0.45) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 72% 28%, rgba(238, 243, 239, 0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 55%, rgba(238, 243, 239, 0.3) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 63% 68%, rgba(238, 243, 239, 0.35) 0%, transparent 100%),
+      radial-gradient(1px 1px at 18% 78%, rgba(238, 243, 239, 0.25) 0%, transparent 100%),
+      linear-gradient(180deg, #0b1c16 0%, #07140f 45%, #0a1812 100%);
     background-attachment: fixed;
   }
 

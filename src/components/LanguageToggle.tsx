@@ -13,7 +13,7 @@ export function LanguageToggle() {
 
   return (
     <div
-      className="inline-flex rounded-full border border-pine/20 bg-white/70 p-1 shadow-sm backdrop-blur"
+      className="inline-flex rounded-full border border-gold/25 bg-snow/80 p-1 shadow-sm backdrop-blur"
       role="group"
       aria-label={t('language')}
     >

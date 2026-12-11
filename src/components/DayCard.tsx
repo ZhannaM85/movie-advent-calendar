@@ -32,12 +32,12 @@ export function DayCard({
     <div
       className={[
         'group relative flex w-full flex-col overflow-hidden rounded-2xl border text-left transition',
-        'bg-white/75 shadow-sm backdrop-blur hover:-translate-y-0.5 hover:shadow-md',
+        'bg-snow/80 shadow-lg shadow-pine-deep/40 backdrop-blur hover:-translate-y-0.5 hover:shadow-xl',
         isToday
-          ? 'border-berry/50 ring-2 ring-berry/30'
+          ? 'border-berry/50 ring-2 ring-berry/35'
           : watched
-            ? 'border-berry/35'
-            : 'border-pine/10',
+            ? 'border-berry/40'
+            : 'border-gold/15',
       ].join(' ')}
     >
       <button

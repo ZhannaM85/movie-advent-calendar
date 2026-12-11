@@ -49,7 +49,7 @@ export function MovieDetailSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-pine-deep/45 p-0 sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-pine-deep/70 p-0 sm:items-center sm:p-6"
       role="presentation"
       onClick={onClose}
     >
@@ -146,7 +146,7 @@ export function MovieDetailSheet({
                 href={tmdbMovieUrl(day.movie.id)}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center rounded-full bg-pine px-4 py-2 text-sm font-semibold text-white hover:bg-pine-deep"
+                className="inline-flex items-center justify-center rounded-full bg-pine px-4 py-2 text-sm font-semibold text-white hover:brightness-110"
               >
                 {t('openOnTmdb')}
               </a>

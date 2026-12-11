@@ -27,8 +27,8 @@ export function WatchedToggle({
         'inline-flex items-center justify-center rounded-full border shadow-sm transition',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry',
         watched
-          ? 'border-berry/40 bg-berry text-white'
-          : 'border-white/70 bg-white/90 text-berry hover:bg-white',
+          ? 'border-berry/50 bg-berry text-white shadow-md shadow-berry/30'
+          : 'border-gold/35 bg-snow/90 text-berry hover:border-gold/55 hover:bg-frost',
       ].join(' ')}
       style={{ width: px, height: px }}
       aria-pressed={watched}

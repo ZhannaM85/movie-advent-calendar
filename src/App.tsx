@@ -34,7 +34,7 @@ export default function App() {
           <p className="text-sm font-semibold tracking-wide text-gold uppercase">
             {t('calendarHeading')}
           </p>
-          <h1 className="font-display text-3xl font-semibold leading-tight text-pine-deep sm:text-4xl">
+          <h1 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
             {t('appName')}
           </h1>
           <p className="text-base text-muted sm:text-lg">{t('tagline')}</p>
@@ -52,7 +52,7 @@ export default function App() {
       )}
 
       {todayEntry && (
-        <section className="mb-8 rounded-3xl border border-berry/25 bg-white/80 p-4 shadow-sm backdrop-blur sm:p-5">
+        <section className="mb-8 rounded-3xl border border-berry/30 bg-snow/80 p-4 shadow-lg shadow-pine-deep/40 backdrop-blur sm:p-5">
           <div className="mb-3 flex items-center gap-2">
             <span className="rounded-full bg-berry px-2.5 py-1 text-xs font-semibold text-white">
               {t('today')}

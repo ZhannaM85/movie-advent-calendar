@@ -28,3 +28,4 @@ Live: https://zhannam85.github.io/movie-advent-calendar/
 | # | Status | Issue | Notes |
 |---|--------|-------|-------|
 | [#9](https://github.com/ZhannaM85/movie-advent-calendar/issues/9) | 🔍 Pending validation | Mark calendar movies as watched with Christmas-themed icon | Christmas bauble toggle; localStorage per locale. |
+| [#10](https://github.com/ZhannaM85/movie-advent-calendar/issues/10) | 🔍 Pending validation | Darker Christmassy background theme | Night forest + gold/berry glow; light text on dark cards. |
