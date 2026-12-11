@@ -1,15 +1,25 @@
 import { useTranslation } from 'react-i18next'
 import { posterUrl } from '../services/tmdb'
 import type { CalendarLocale, ResolvedDay } from '../types/movie'
+import { WatchedToggle } from './WatchedToggle'
 
 interface DayCardProps {
   day: ResolvedDay
   locale: CalendarLocale
   isToday: boolean
+  watched: boolean
   onOpen: () => void
+  onToggleWatched: () => void
 }
 
-export function DayCard({ day, locale, isToday, onOpen }: DayCardProps) {
+export function DayCard({
+  day,
+  locale,
+  isToday,
+  watched,
+  onOpen,
+  onToggleWatched,
+}: DayCardProps) {
   const { t } = useTranslation()
   const title =
     day.entry.displayTitle?.[locale] ??
@@ -19,53 +29,63 @@ export function DayCard({ day, locale, isToday, onOpen }: DayCardProps) {
   const year = day.movie?.release_date?.slice(0, 4)
 
   return (
-    <button
-      type="button"
-      onClick={onOpen}
+    <div
       className={[
-        'group flex w-full flex-col overflow-hidden rounded-2xl border text-left transition',
+        'group relative flex w-full flex-col overflow-hidden rounded-2xl border text-left transition',
         'bg-white/75 shadow-sm backdrop-blur hover:-translate-y-0.5 hover:shadow-md',
         isToday
           ? 'border-berry/50 ring-2 ring-berry/30'
-          : 'border-pine/10',
+          : watched
+            ? 'border-berry/35'
+            : 'border-pine/10',
       ].join(' ')}
-      aria-label={`${t('dayLabel', { day: day.entry.day })}: ${title}`}
     >
-      <div className="relative aspect-[2/3] w-full overflow-hidden bg-frost">
-        {day.status === 'loading' && (
-          <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-frost to-pine/10" />
-        )}
-        {poster ? (
-          <img
-            src={poster}
-            alt=""
-            className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-            loading="lazy"
-          />
-        ) : day.status !== 'loading' ? (
-          <div className="flex h-full items-center justify-center px-3 text-center text-sm text-muted">
-            {day.status === 'missing-key' ? 'TMDB' : title}
-          </div>
-        ) : null}
-
-        <div className="absolute left-2 top-2 flex items-center gap-1.5">
-          <span className="rounded-full bg-pine-deep/90 px-2.5 py-1 text-xs font-semibold text-white">
-            {day.entry.day}
-          </span>
-          {isToday && (
-            <span className="rounded-full bg-berry px-2 py-1 text-xs font-semibold text-white">
-              {t('today')}
-            </span>
+      <button
+        type="button"
+        onClick={onOpen}
+        className="flex w-full flex-col text-left"
+        aria-label={`${t('dayLabel', { day: day.entry.day })}: ${title}${watched ? ` (${t('watched')})` : ''}`}
+      >
+        <div className="relative aspect-[2/3] w-full overflow-hidden bg-frost">
+          {day.status === 'loading' && (
+            <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-frost to-pine/10" />
           )}
-        </div>
-      </div>
+          {poster ? (
+            <img
+              src={poster}
+              alt=""
+              className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+              loading="lazy"
+            />
+          ) : day.status !== 'loading' ? (
+            <div className="flex h-full items-center justify-center px-3 text-center text-sm text-muted">
+              {day.status === 'missing-key' ? 'TMDB' : title}
+            </div>
+          ) : null}
 
-      <div className="flex flex-1 flex-col gap-1 p-3">
-        <p className="line-clamp-2 font-display text-[0.95rem] font-semibold leading-snug text-ink">
-          {title}
-        </p>
-        {year && <p className="text-xs text-muted">{year}</p>}
+          <div className="absolute left-2 top-2 flex items-center gap-1.5">
+            <span className="rounded-full bg-pine-deep/90 px-2.5 py-1 text-xs font-semibold text-white">
+              {day.entry.day}
+            </span>
+            {isToday && (
+              <span className="rounded-full bg-berry px-2 py-1 text-xs font-semibold text-white">
+                {t('today')}
+              </span>
+            )}
+          </div>
+        </div>
+
+        <div className="flex flex-1 flex-col gap-1 p-3 pr-12">
+          <p className="line-clamp-2 font-display text-[0.95rem] font-semibold leading-snug text-ink">
+            {title}
+          </p>
+          {year && <p className="text-xs text-muted">{year}</p>}
+        </div>
+      </button>
+
+      <div className="absolute bottom-3 right-3 z-10">
+        <WatchedToggle watched={watched} onToggle={onToggleWatched} />
       </div>
-    </button>
+    </div>
   )
 }

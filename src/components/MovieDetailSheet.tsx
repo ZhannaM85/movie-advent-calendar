@@ -2,11 +2,14 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { posterUrl, tmdbMovieUrl } from '../services/tmdb'
 import type { CalendarLocale, ResolvedDay } from '../types/movie'
+import { WatchedToggle } from './WatchedToggle'
 
 interface MovieDetailSheetProps {
   day: ResolvedDay | null
   locale: CalendarLocale
   isToday?: boolean
+  watched?: boolean
+  onToggleWatched?: () => void
   onClose: () => void
 }
 
@@ -14,6 +17,8 @@ export function MovieDetailSheet({
   day,
   locale,
   isToday = false,
+  watched = false,
+  onToggleWatched,
   onClose,
 }: MovieDetailSheetProps) {
   const { t } = useTranslation()
@@ -63,6 +68,11 @@ export function MovieDetailSheet({
                 {t('today')}
               </span>
             )}
+            {watched && (
+              <span className="ml-2 rounded-full bg-berry/15 px-2 py-0.5 text-berry">
+                {t('watched')}
+              </span>
+            )}
           </p>
           <button
             type="button"
@@ -74,12 +84,21 @@ export function MovieDetailSheet({
         </div>
 
         <div className="grid gap-4 p-4 sm:grid-cols-[140px_1fr]">
-          <div className="mx-auto aspect-[2/3] w-36 overflow-hidden rounded-2xl bg-frost shadow-sm sm:mx-0 sm:w-full">
+          <div className="relative mx-auto aspect-[2/3] w-36 overflow-hidden rounded-2xl bg-frost shadow-sm sm:mx-0 sm:w-full">
             {poster ? (
               <img src={poster} alt="" className="h-full w-full object-cover" />
             ) : (
               <div className="flex h-full items-center justify-center text-sm text-muted">
                 {day.status === 'loading' ? t('loading') : '—'}
+              </div>
+            )}
+            {onToggleWatched && (
+              <div className="absolute bottom-2 right-2">
+                <WatchedToggle
+                  watched={watched}
+                  onToggle={onToggleWatched}
+                  size="md"
+                />
               </div>
             )}
           </div>

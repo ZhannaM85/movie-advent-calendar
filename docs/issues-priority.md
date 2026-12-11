@@ -20,3 +20,11 @@ _Implemented on `main` and deployed to GitHub Pages._
 | [#8](https://github.com/ZhannaM85/movie-advent-calendar/issues/8) | ✅ Done | GitHub Pages deploy workflow and TMDB secret docs | Actions deploy green; live URL in README. |
 
 Live: https://zhannam85.github.io/movie-advent-calendar/
+
+---
+
+## Tier 2 — Live feedback (2026-12-11)
+
+| # | Status | Issue | Notes |
+|---|--------|-------|-------|
+| [#9](https://github.com/ZhannaM85/movie-advent-calendar/issues/9) | 🔍 Pending validation | Mark calendar movies as watched with Christmas-themed icon | Christmas bauble toggle; localStorage per locale. |

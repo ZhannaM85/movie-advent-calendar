@@ -3,16 +3,19 @@ import { useTranslation } from 'react-i18next'
 import { CalendarGrid } from './components/CalendarGrid'
 import { LanguageToggle } from './components/LanguageToggle'
 import { MovieDetailSheet } from './components/MovieDetailSheet'
+import { WatchedToggle } from './components/WatchedToggle'
 import {
   getTodayDecemberDay,
   useResolvedCalendar,
 } from './hooks/useResolvedCalendar'
+import { useWatchedDays } from './hooks/useWatchedDays'
 import { hasTmdbApiKey, posterUrl } from './services/tmdb'
 import type { CalendarLocale, ResolvedDay } from './types/movie'
 
 export default function App() {
   const { t } = useTranslation()
   const { days, locale } = useResolvedCalendar()
+  const { isWatched, toggleWatched } = useWatchedDays(locale)
   const todayDay = useMemo(() => getTodayDecemberDay(), [])
   const [selectedDay, setSelectedDay] = useState<number | null>(null)
 
@@ -57,22 +60,34 @@ export default function App() {
             <h2 className="font-display text-lg font-semibold text-ink">
               {t('dayLabel', { day: todayEntry.entry.day })}
             </h2>
+            {isWatched(todayEntry.entry.day) && (
+              <span className="rounded-full bg-berry/15 px-2 py-0.5 text-xs font-semibold text-berry">
+                {t('watched')}
+              </span>
+            )}
           </div>
-          <button
-            type="button"
-            onClick={() => setSelectedDay(todayEntry.entry.day)}
-            className="flex w-full items-center gap-4 rounded-2xl text-left transition hover:bg-frost/80"
-          >
-            <TodayPoster day={todayEntry} locale={locale} />
-            <div className="min-w-0 flex-1">
-              <p className="truncate font-display text-xl font-semibold text-ink">
-                {todayEntry.entry.displayTitle?.[locale] ??
-                  todayEntry.movie?.title ??
-                  todayEntry.entry.tmdbQuery}
-              </p>
-              <p className="mt-1 text-sm text-muted">{t('openDetails')}</p>
-            </div>
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setSelectedDay(todayEntry.entry.day)}
+              className="flex min-w-0 flex-1 items-center gap-4 rounded-2xl text-left transition hover:bg-frost/80"
+            >
+              <TodayPoster day={todayEntry} locale={locale} />
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-display text-xl font-semibold text-ink">
+                  {todayEntry.entry.displayTitle?.[locale] ??
+                    todayEntry.movie?.title ??
+                    todayEntry.entry.tmdbQuery}
+                </p>
+                <p className="mt-1 text-sm text-muted">{t('openDetails')}</p>
+              </div>
+            </button>
+            <WatchedToggle
+              watched={isWatched(todayEntry.entry.day)}
+              onToggle={() => toggleWatched(todayEntry.entry.day)}
+              size="md"
+            />
+          </div>
         </section>
       )}
 
@@ -80,13 +95,19 @@ export default function App() {
         days={days}
         locale={locale}
         todayDay={todayDay}
+        isWatched={isWatched}
         onOpenDay={(day) => setSelectedDay(day.entry.day)}
+        onToggleWatched={toggleWatched}
       />
 
       <MovieDetailSheet
         day={selected}
         locale={locale}
         isToday={selectedDay != null && selectedDay === todayDay}
+        watched={selectedDay != null ? isWatched(selectedDay) : false}
+        onToggleWatched={
+          selectedDay != null ? () => toggleWatched(selectedDay) : undefined
+        }
         onClose={() => setSelectedDay(null)}
       />
     </div>
