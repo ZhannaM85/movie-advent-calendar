@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --color-pine: #1f4d3a;
+  --color-pine-deep: #143528;
+  --color-frost: #e8f1f5;
+  --color-snow: #f7fafc;
+  --color-berry: #9b2c3a;
+  --color-gold: #c4a35a;
+  --color-ink: #1a2421;
+  --color-muted: #5a6b66;
+}
+
+@layer base {
+  html {
+    @apply min-h-full;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background:
+      radial-gradient(ellipse 120% 80% at 10% -20%, #dceaf0 0%, transparent 55%),
+      radial-gradient(ellipse 90% 60% at 100% 0%, #e4efe8 0%, transparent 50%),
+      linear-gradient(180deg, var(--color-frost) 0%, var(--color-snow) 45%, #eef4f1 100%);
+    background-attachment: fixed;
+  }
+
+  #root {
+    min-height: 100%;
+  }
+
+  button {
+    font: inherit;
+  }
+}

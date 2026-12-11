@@ -1,0 +1,79 @@
+import i18n from 'i18next'
+import { initReactI18next } from 'react-i18next'
+import type { CalendarLocale } from './types/movie'
+
+const STORAGE_KEY = 'movie-advent-lang'
+const SUPPORTED = ['en', 'ru'] as const
+
+function getInitialLanguage(): CalendarLocale {
+  const stored = localStorage.getItem(STORAGE_KEY)
+  if (stored && SUPPORTED.includes(stored as CalendarLocale)) {
+    return stored as CalendarLocale
+  }
+  if (navigator.language.toLowerCase().startsWith('ru')) return 'ru'
+  return 'en'
+}
+
+export function persistLanguage(lang: CalendarLocale): void {
+  localStorage.setItem(STORAGE_KEY, lang)
+}
+
+export function toTmdbLanguage(lang: CalendarLocale): string {
+  return lang === 'ru' ? 'ru-RU' : 'en-US'
+}
+
+void i18n.use(initReactI18next).init({
+  resources: {
+    en: {
+      translation: {
+        appName: 'Movie Advent Calendar',
+        tagline: 'One holiday film for every day of December.',
+        today: 'Today',
+        dayLabel: 'December {{day}}',
+        language: 'Language',
+        langEn: 'EN',
+        langRu: 'RU',
+        openDetails: 'View details',
+        close: 'Close',
+        overview: 'Overview',
+        releaseYear: 'Year',
+        rating: 'Rating',
+        openOnTmdb: 'Open on TMDB',
+        loading: 'Loading…',
+        missingKey:
+          'Add VITE_TMDB_API_KEY to a local .env file (and GitHub Actions secrets for deploy) to load posters.',
+        resolveError: 'Could not load this title from TMDB.',
+        noOverview: 'No overview available.',
+        calendarHeading: 'December',
+      },
+    },
+    ru: {
+      translation: {
+        appName: 'Адвент-календарь фильмов',
+        tagline: 'Один праздничный фильм на каждый день декабря.',
+        today: 'Сегодня',
+        dayLabel: '{{day}} декабря',
+        language: 'Язык',
+        langEn: 'EN',
+        langRu: 'RU',
+        openDetails: 'Подробнее',
+        close: 'Закрыть',
+        overview: 'Описание',
+        releaseYear: 'Год',
+        rating: 'Рейтинг',
+        openOnTmdb: 'Открыть на TMDB',
+        loading: 'Загрузка…',
+        missingKey:
+          'Добавьте VITE_TMDB_API_KEY в локальный .env (и в secrets GitHub Actions для деплоя), чтобы загружались постеры.',
+        resolveError: 'Не удалось загрузить этот фильм из TMDB.',
+        noOverview: 'Описание недоступно.',
+        calendarHeading: 'Декабрь',
+      },
+    },
+  },
+  lng: getInitialLanguage(),
+  fallbackLng: 'en',
+  interpolation: { escapeValue: false },
+})
+
+export default i18n
