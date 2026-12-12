@@ -9,6 +9,7 @@ interface MovieDetailSheetProps {
   locale: CalendarLocale
   isToday?: boolean
   watched?: boolean
+  altTitle?: string
   onToggleWatched?: () => void
   onClose: () => void
 }
@@ -18,6 +19,7 @@ export function MovieDetailSheet({
   locale,
   isToday = false,
   watched = false,
+  altTitle,
   onToggleWatched,
   onClose,
 }: MovieDetailSheetProps) {
@@ -107,6 +109,7 @@ export function MovieDetailSheet({
             <h2 className="font-display text-2xl font-semibold leading-tight text-ink">
               {title}
             </h2>
+            {altTitle && <p className="text-base italic text-muted">{altTitle}</p>}
 
             <dl className="flex flex-wrap gap-3 text-sm text-muted">
               {year && (

@@ -8,6 +8,7 @@ interface DayCardProps {
   locale: CalendarLocale
   isToday: boolean
   watched: boolean
+  altTitle?: string
   onOpen: () => void
   onToggleWatched: () => void
 }
@@ -17,6 +18,7 @@ export function DayCard({
   locale,
   isToday,
   watched,
+  altTitle,
   onOpen,
   onToggleWatched,
 }: DayCardProps) {
@@ -83,6 +85,9 @@ export function DayCard({
           <p className="line-clamp-2 font-display text-[0.95rem] font-semibold leading-snug text-ink">
             {title}
           </p>
+          {altTitle && (
+            <p className="line-clamp-2 text-xs italic text-muted">{altTitle}</p>
+          )}
           {year && <p className="text-xs text-muted">{year}</p>}
         </div>
       </button>

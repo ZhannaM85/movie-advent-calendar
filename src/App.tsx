@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { CalendarGrid } from './components/CalendarGrid'
 import { LanguageToggle } from './components/LanguageToggle'
 import { MovieDetailSheet } from './components/MovieDetailSheet'
+import { RussianTitlesToggle } from './components/RussianTitlesToggle'
+import { useShowRussianTitles } from './hooks/useShowRussianTitles'
+import { WatchedFilter, type WatchedFilterValue } from './components/WatchedFilter'
 import { WatchedToggle } from './components/WatchedToggle'
 import {
   getTodayDecemberDay,
@@ -18,6 +21,18 @@ export default function App() {
   const { isWatched, toggleWatched } = useWatchedDays(locale)
   const todayDay = useMemo(() => getTodayDecemberDay(), [])
   const [selectedDay, setSelectedDay] = useState<number | null>(null)
+  const [filter, setFilter] = useState<WatchedFilterValue>('all')
+  const { enabled: showRuTitles, toggle: toggleRuTitles } = useShowRussianTitles()
+
+  // Only meaningful on the English list; the Russian list already shows Russian titles.
+  const getAltTitle = (d: ResolvedDay): string | undefined =>
+    locale === 'en' && showRuTitles ? d.entry.displayTitle?.ru : undefined
+
+  const filteredDays = days.filter((d) => {
+    if (filter === 'all') return true
+    const watched = isWatched(d.entry.day)
+    return filter === 'watched' ? watched : !watched
+  })
 
   const todayEntry = todayDay
     ? (days.find((d) => d.entry.day === todayDay) ?? null)
@@ -79,6 +94,11 @@ export default function App() {
                     todayEntry.movie?.title ??
                     todayEntry.entry.tmdbQuery}
                 </p>
+                {getAltTitle(todayEntry) && (
+                  <p className="truncate text-sm italic text-muted">
+                    {getAltTitle(todayEntry)}
+                  </p>
+                )}
                 <p className="mt-1 text-sm text-muted">{t('openDetails')}</p>
               </div>
             </button>
@@ -91,11 +111,25 @@ export default function App() {
         </section>
       )}
 
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <WatchedFilter value={filter} onChange={setFilter} />
+        {locale === 'en' && (
+          <RussianTitlesToggle enabled={showRuTitles} onToggle={toggleRuTitles} />
+        )}
+      </div>
+
+      {filteredDays.length === 0 && (
+        <p className="py-10 text-center text-muted" role="status">
+          {t('filterEmpty')}
+        </p>
+      )}
+
       <CalendarGrid
-        days={days}
+        days={filteredDays}
         locale={locale}
         todayDay={todayDay}
         isWatched={isWatched}
+        getAltTitle={getAltTitle}
         onOpenDay={(day) => setSelectedDay(day.entry.day)}
         onToggleWatched={toggleWatched}
       />
@@ -105,6 +139,7 @@ export default function App() {
         locale={locale}
         isToday={selectedDay != null && selectedDay === todayDay}
         watched={selectedDay != null ? isWatched(selectedDay) : false}
+        altTitle={selected ? getAltTitle(selected) : undefined}
         onToggleWatched={
           selectedDay != null ? () => toggleWatched(selectedDay) : undefined
         }
