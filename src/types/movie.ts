@@ -20,6 +20,8 @@ export interface CalendarEntry {
   tmdbQuery: string
   /** Optional year hint to disambiguate search results. */
   year?: number
+  /** Optional IMDb ID (e.g. tt22148456); resolved via TMDB /find instead of title search. */
+  imdbId?: string
   displayTitle?: {
     en: string
     ru: string

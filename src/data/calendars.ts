@@ -20,7 +20,7 @@ export const enCalendar: CalendarEntry[] = [
   { day: 16, tmdbQuery: 'While You Were Sleeping', year: 1995, displayTitle: { en: 'While You Were Sleeping', ru: 'Пока ты спал' } },
   { day: 17, tmdbQuery: 'Red One', year: 2024, displayTitle: { en: 'Red One', ru: 'Миссия Красный' } },
   { day: 18, tmdbQuery: 'The Christmas Menu', year: 2020, displayTitle: { en: 'A Christmas Menu', ru: 'Рождественское меню' } },
-  { day: 19, tmdbQuery: "Astrid Lindgren's Christmas Stories", displayTitle: { en: "Astrid Lindgren's Christmas Stories", ru: 'Рождественские истории Астрид Линдгрен' } },
+  { day: 19, tmdbQuery: 'Jul med Astrid Lindgren', imdbId: 'tt22148456', displayTitle: { en: 'Jul med Astrid Lindgren', ru: 'Рождество с Астрид Линдгрен' } },
   { day: 20, tmdbQuery: 'The Christmas Chronicles', year: 2018, displayTitle: { en: 'The Christmas Chronicles', ru: 'Рождественские хроники' } },
   { day: 21, tmdbQuery: 'Scrooge A Christmas Carol', year: 2022, displayTitle: { en: 'Scrooge: A Christmas Carol', ru: 'Скрудж' } },
   { day: 22, tmdbQuery: "You've Got Mail", year: 1998, displayTitle: { en: "You've Got Mail", ru: 'Вам письмо' } },

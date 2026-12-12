@@ -88,12 +88,22 @@ export async function resolveCalendarMovie(
   const cached = readCache(key)
   if (cached !== undefined) return cached
 
-  const data = await fetchTmdb<{ results: Movie[] }>(
-    '/search/movie',
-    { query: entry.tmdbQuery },
-    language,
-  )
-  const movie = pickBestResult(data.results ?? [], entry.year)
+  let movie: Movie | null
+  if (entry.imdbId) {
+    const data = await fetchTmdb<{ movie_results: Movie[] }>(
+      `/find/${entry.imdbId}`,
+      { external_source: 'imdb_id' },
+      language,
+    )
+    movie = data.movie_results?.[0] ?? null
+  } else {
+    const data = await fetchTmdb<{ results: Movie[] }>(
+      '/search/movie',
+      { query: entry.tmdbQuery },
+      language,
+    )
+    movie = pickBestResult(data.results ?? [], entry.year)
+  }
   writeCache(key, movie)
   return movie
 }
