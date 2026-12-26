@@ -19,7 +19,7 @@ export const enCalendar: CalendarEntry[] = [
   { day: 15, tmdbQuery: 'Klaus', year: 2019, displayTitle: { en: 'Klaus', ru: 'Клаус' } },
   { day: 16, tmdbQuery: 'While You Were Sleeping', year: 1995, displayTitle: { en: 'While You Were Sleeping', ru: 'Пока ты спал' } },
   { day: 17, tmdbQuery: 'Red One', year: 2024, displayTitle: { en: 'Red One', ru: 'Миссия Красный' } },
-  { day: 18, tmdbQuery: 'The Christmas Menu', year: 2020, displayTitle: { en: 'A Christmas Menu', ru: 'Рождественское меню' } },
+  { day: 18, tmdbQuery: 'Die Hard', year: 1988, displayTitle: { en: 'Die Hard', ru: 'Крепкий орешек' } },
   { day: 19, tmdbQuery: 'Silent Night', year: 2021, imdbId: 'tt11628854', displayTitle: { en: 'Silent Night', ru: 'Тихая ночь' } },
   { day: 20, tmdbQuery: 'The Christmas Chronicles', year: 2018, displayTitle: { en: 'The Christmas Chronicles', ru: 'Рождественские хроники' } },
   { day: 21, tmdbQuery: 'Bad Santa', year: 2003, displayTitle: { en: 'Bad Santa', ru: 'Плохой Санта' } },
