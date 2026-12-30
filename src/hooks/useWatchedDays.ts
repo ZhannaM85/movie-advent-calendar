@@ -32,6 +32,7 @@ export function useWatchedDays(locale: CalendarLocale) {
 
   return {
     isWatched: (day: number) => watched.has(day),
+    watchedCount: watched.size,
     toggleWatched,
   }
 }

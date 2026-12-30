@@ -5,6 +5,7 @@ import { LanguageToggle } from './components/LanguageToggle'
 import { MovieDetailSheet } from './components/MovieDetailSheet'
 import { RussianTitlesToggle } from './components/RussianTitlesToggle'
 import { useShowRussianTitles } from './hooks/useShowRussianTitles'
+import { WatchedCounts } from './components/WatchedCounts'
 import { WatchedFilter, type WatchedFilterValue } from './components/WatchedFilter'
 import { WatchedToggle } from './components/WatchedToggle'
 import {
@@ -18,7 +19,7 @@ import type { CalendarLocale, ResolvedDay } from './types/movie'
 export default function App() {
   const { t } = useTranslation()
   const { days, locale } = useResolvedCalendar()
-  const { isWatched, toggleWatched } = useWatchedDays(locale)
+  const { isWatched, watchedCount, toggleWatched } = useWatchedDays(locale)
   const todayDay = useMemo(() => getTodayDecemberDay(), [])
   const [selectedDay, setSelectedDay] = useState<number | null>(null)
   const [filter, setFilter] = useState<WatchedFilterValue>('all')
@@ -113,6 +114,7 @@ export default function App() {
 
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <WatchedFilter value={filter} onChange={setFilter} />
+        <WatchedCounts watched={watchedCount} total={days.length} />
         {locale === 'en' && (
           <RussianTitlesToggle enabled={showRuTitles} onToggle={toggleRuTitles} />
         )}

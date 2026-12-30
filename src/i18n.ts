@@ -38,6 +38,8 @@ void i18n.use(initReactI18next).init({
         overview: 'Overview',
         releaseYear: 'Year',
         rating: 'Rating',
+        watchedCount: '{{count}} watched',
+        unwatchedCount: '{{count}} not watched',
         openOnTmdb: 'Open on TMDB',
         loading: 'Loading…',
         missingKey:
@@ -70,6 +72,8 @@ void i18n.use(initReactI18next).init({
         overview: 'Описание',
         releaseYear: 'Год',
         rating: 'Рейтинг',
+        watchedCount: 'Просмотрено: {{count}}',
+        unwatchedCount: 'Не просмотрено: {{count}}',
         openOnTmdb: 'Открыть на TMDB',
         loading: 'Загрузка…',
         missingKey:
