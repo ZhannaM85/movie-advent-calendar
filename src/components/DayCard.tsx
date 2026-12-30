@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { posterUrl } from '../services/tmdb'
 import type { CalendarLocale, ResolvedDay } from '../types/movie'
+import { StarRatingDisplay } from './StarRatingDisplay'
 import { WatchedToggle } from './WatchedToggle'
 
 interface DayCardProps {
@@ -8,6 +9,7 @@ interface DayCardProps {
   locale: CalendarLocale
   isToday: boolean
   watched: boolean
+  rating: number | null
   altTitle?: string
   onOpen: () => void
   onToggleWatched: () => void
@@ -18,6 +20,7 @@ export function DayCard({
   locale,
   isToday,
   watched,
+  rating,
   altTitle,
   onOpen,
   onToggleWatched,
@@ -50,7 +53,13 @@ export function DayCard({
           // Dim poster and card copy when watched; the bauble stays a sibling at full strength.
           watched ? 'opacity-60' : 'opacity-100',
         ].join(' ')}
-        aria-label={`${t('dayLabel', { day: day.entry.day })}: ${title}${watched ? ` (${t('watched')})` : ''}`}
+        aria-label={[
+          `${t('dayLabel', { day: day.entry.day })}: ${title}`,
+          watched ? t('watched') : null,
+          watched && rating != null ? t('starRating', { count: rating }) : null,
+        ]
+          .filter(Boolean)
+          .join('. ')}
       >
         <div className="relative aspect-[2/3] w-full overflow-hidden bg-frost">
           {day.status === 'loading' && (
@@ -81,7 +90,7 @@ export function DayCard({
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col gap-1 p-3 pr-12">
+        <div className="flex flex-1 flex-col gap-1 p-3 pb-12 pr-12">
           <p className="line-clamp-2 font-display text-[0.95rem] font-semibold leading-snug text-ink">
             {title}
           </p>
@@ -89,6 +98,9 @@ export function DayCard({
             <p className="line-clamp-2 text-xs italic text-muted">{altTitle}</p>
           )}
           {year && <p className="text-xs text-muted">{year}</p>}
+          {watched && rating != null && (
+            <StarRatingDisplay value={rating} className="text-xs text-gold" />
+          )}
         </div>
       </button>
 

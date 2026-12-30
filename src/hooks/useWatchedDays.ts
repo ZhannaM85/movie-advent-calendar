@@ -1,38 +1,79 @@
 import { useCallback, useState } from 'react'
-import { loadWatchedDays, setDayWatched } from '../lib/watchedStorage'
+import {
+  loadUserRatings,
+  loadWatchedDays,
+  setDayWatched,
+  setUserRating as persistUserRating,
+} from '../lib/watchedStorage'
 import type { CalendarLocale } from '../types/movie'
 
-type WatchedByLocale = Record<CalendarLocale, Set<number>>
+interface LocaleWatchState {
+  watched: Set<number>
+  ratings: Record<number, number>
+}
 
-function loadAll(): WatchedByLocale {
+type WatchByLocale = Record<CalendarLocale, LocaleWatchState>
+
+function loadLocale(locale: CalendarLocale): LocaleWatchState {
   return {
-    en: loadWatchedDays('en'),
-    ru: loadWatchedDays('ru'),
+    watched: loadWatchedDays(locale),
+    ratings: loadUserRatings(locale),
+  }
+}
+
+function loadAll(): WatchByLocale {
+  return {
+    en: loadLocale('en'),
+    ru: loadLocale('ru'),
   }
 }
 
 export function useWatchedDays(locale: CalendarLocale) {
-  const [byLocale, setByLocale] = useState<WatchedByLocale>(loadAll)
+  const [byLocale, setByLocale] = useState<WatchByLocale>(loadAll)
 
   const toggleWatched = useCallback(
     (day: number) => {
       setByLocale((prev) => {
-        const current = new Set(prev[locale])
-        const makingWatched = !current.has(day)
-        if (makingWatched) current.add(day)
-        else current.delete(day)
+        const current = prev[locale]
+        const makingWatched = !current.watched.has(day)
+        const watched = new Set(current.watched)
+        const ratings = { ...current.ratings }
+
+        if (makingWatched) watched.add(day)
+        else {
+          watched.delete(day)
+          delete ratings[day]
+        }
+
         setDayWatched(locale, day, makingWatched)
-        return { ...prev, [locale]: current }
+        return { ...prev, [locale]: { watched, ratings } }
       })
     },
     [locale],
   )
 
-  const watched = byLocale[locale]
+  const setRating = useCallback(
+    (day: number, rating: number | null) => {
+      setByLocale((prev) => {
+        const current = prev[locale]
+        if (!current.watched.has(day)) return prev
+        const ratings = { ...current.ratings }
+        if (rating == null) delete ratings[day]
+        else ratings[day] = rating
+        persistUserRating(locale, day, rating)
+        return { ...prev, [locale]: { ...current, ratings } }
+      })
+    },
+    [locale],
+  )
+
+  const state = byLocale[locale]
 
   return {
-    isWatched: (day: number) => watched.has(day),
-    watchedCount: watched.size,
+    isWatched: (day: number) => state.watched.has(day),
+    rating: (day: number) => state.ratings[day] ?? null,
+    watchedCount: state.watched.size,
     toggleWatched,
+    setRating,
   }
 }

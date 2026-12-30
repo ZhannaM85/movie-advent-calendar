@@ -6,6 +6,7 @@ interface CalendarGridProps {
   locale: CalendarLocale
   todayDay: number | null
   isWatched: (day: number) => boolean
+  rating: (day: number) => number | null
   getAltTitle?: (day: ResolvedDay) => string | undefined
   onOpenDay: (day: ResolvedDay) => void
   onToggleWatched: (day: number) => void
@@ -16,6 +17,7 @@ export function CalendarGrid({
   locale,
   todayDay,
   isWatched,
+  rating,
   getAltTitle,
   onOpenDay,
   onToggleWatched,
@@ -29,6 +31,7 @@ export function CalendarGrid({
           locale={locale}
           isToday={todayDay === day.entry.day}
           watched={isWatched(day.entry.day)}
+          rating={rating(day.entry.day)}
           altTitle={getAltTitle?.(day)}
           onOpen={() => onOpenDay(day)}
           onToggleWatched={() => onToggleWatched(day.entry.day)}

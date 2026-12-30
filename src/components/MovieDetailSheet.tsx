@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { posterUrl, tmdbMovieUrl } from '../services/tmdb'
 import type { CalendarLocale, ResolvedDay } from '../types/movie'
+import { MovieRating } from './MovieRating'
 import { WatchedToggle } from './WatchedToggle'
 
 interface MovieDetailSheetProps {
@@ -9,8 +10,10 @@ interface MovieDetailSheetProps {
   locale: CalendarLocale
   isToday?: boolean
   watched?: boolean
+  rating?: number | null
   altTitle?: string
   onToggleWatched?: () => void
+  onRatingChange?: (rating: number | null) => void
   onClose: () => void
 }
 
@@ -19,8 +22,10 @@ export function MovieDetailSheet({
   locale,
   isToday = false,
   watched = false,
+  rating = null,
   altTitle,
   onToggleWatched,
+  onRatingChange,
   onClose,
 }: MovieDetailSheetProps) {
   const { t } = useTranslation()
@@ -125,6 +130,10 @@ export function MovieDetailSheet({
                 </div>
               )}
             </dl>
+
+            {watched && onRatingChange && (
+              <MovieRating value={rating} onChange={onRatingChange} />
+            )}
 
             <div>
               <h3 className="mb-1 text-sm font-semibold text-ink">{t('overview')}</h3>
