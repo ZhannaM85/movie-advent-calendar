@@ -1,9 +1,11 @@
 import type { CalendarLocale } from '../types/movie'
 
 const STORAGE_KEY = 'movie-advent-watched:v1'
+const DATES_KEY = 'movie-advent-watched-at:v1'
 const RATINGS_KEY = 'movie-advent-ratings:v1'
 
 type WatchedMap = Record<CalendarLocale, number[]>
+type DayRecordMap = Record<CalendarLocale, Record<string, string>>
 type RatingRecordMap = Record<CalendarLocale, Record<string, number>>
 
 export const MIN_USER_RATING = 1
@@ -13,12 +15,20 @@ function emptyWatched(): WatchedMap {
   return { en: [], ru: [] }
 }
 
+function emptyDayRecords(): DayRecordMap {
+  return { en: {}, ru: {} }
+}
+
 function emptyRatingRecords(): RatingRecordMap {
   return { en: {}, ru: {} }
 }
 
 function isCalendarDay(day: number): boolean {
   return Number.isInteger(day) && day >= 1 && day <= 31
+}
+
+function isIsoDate(value: unknown): value is string {
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
 }
 
 function isUserRating(value: unknown): value is number {
@@ -65,6 +75,28 @@ function readLocaleRecords<T>(
   return result
 }
 
+function readDateMap(): DayRecordMap {
+  try {
+    const raw = localStorage.getItem(DATES_KEY)
+    if (!raw) return emptyDayRecords()
+    const parsed = JSON.parse(raw) as Partial<DayRecordMap>
+    return {
+      en: readLocaleRecords(parsed.en, isIsoDate),
+      ru: readLocaleRecords(parsed.ru, isIsoDate),
+    }
+  } catch {
+    return emptyDayRecords()
+  }
+}
+
+function writeDateMap(map: DayRecordMap): void {
+  try {
+    localStorage.setItem(DATES_KEY, JSON.stringify(map))
+  } catch {
+    // Ignore quota / private mode failures.
+  }
+}
+
 function readRatingMap(): RatingRecordMap {
   try {
     const raw = localStorage.getItem(RATINGS_KEY)
@@ -95,6 +127,27 @@ function recordsToNumberKeys<T>(records: Record<string, T>): Record<number, T> {
   return result
 }
 
+/** Local calendar date (YYYY-MM-DD), not UTC. */
+export function localIsoDate(now = new Date()): string {
+  const year = now.getFullYear()
+  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const day = String(now.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+export function formatWatchedDate(
+  isoDate: string,
+  locale: CalendarLocale,
+  style: 'long' | 'short' = 'long',
+): string {
+  const [year, month, day] = isoDate.split('-').map(Number)
+  return new Intl.DateTimeFormat(locale === 'ru' ? 'ru-RU' : 'en-GB', {
+    day: 'numeric',
+    month: style === 'short' ? 'short' : 'long',
+    year: 'numeric',
+  }).format(new Date(year, month - 1, day))
+}
+
 export function isDayWatched(locale: CalendarLocale, day: number): boolean {
   return readWatchedMap()[locale].includes(day)
 }
@@ -111,11 +164,32 @@ export function setDayWatched(
   map[locale] = [...set].sort((a, b) => a - b)
   writeWatchedMap(map)
 
-  if (!watched) setUserRating(locale, day, null)
+  if (!watched) {
+    setWatchedDate(locale, day, null)
+    setUserRating(locale, day, null)
+  }
 }
 
 export function loadWatchedDays(locale: CalendarLocale): Set<number> {
   return new Set(readWatchedMap()[locale])
+}
+
+export function loadWatchedDates(locale: CalendarLocale): Record<number, string> {
+  return recordsToNumberKeys(readDateMap()[locale])
+}
+
+export function setWatchedDate(
+  locale: CalendarLocale,
+  day: number,
+  isoDate: string | null,
+): void {
+  if (!isCalendarDay(day)) return
+  const map = readDateMap()
+  const next = { ...map[locale] }
+  if (isoDate && isIsoDate(isoDate)) next[String(day)] = isoDate
+  else delete next[String(day)]
+  map[locale] = next
+  writeDateMap(map)
 }
 
 export function loadUserRatings(locale: CalendarLocale): Record<number, number> {

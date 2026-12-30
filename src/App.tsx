@@ -19,8 +19,14 @@ import type { CalendarLocale, ResolvedDay } from './types/movie'
 export default function App() {
   const { t } = useTranslation()
   const { days, locale } = useResolvedCalendar()
-  const { isWatched, rating, watchedCount, toggleWatched, setRating } =
-    useWatchedDays(locale)
+  const {
+    isWatched,
+    watchedAt,
+    rating,
+    watchedCount,
+    toggleWatched,
+    setRating,
+  } = useWatchedDays(locale)
   const todayDay = useMemo(() => getTodayDecemberDay(), [])
   const [selectedDay, setSelectedDay] = useState<number | null>(null)
   const [filter, setFilter] = useState<WatchedFilterValue>('all')
@@ -132,6 +138,7 @@ export default function App() {
         locale={locale}
         todayDay={todayDay}
         isWatched={isWatched}
+        watchedAt={watchedAt}
         rating={rating}
         getAltTitle={getAltTitle}
         onOpenDay={(day) => setSelectedDay(day.entry.day)}
@@ -143,6 +150,7 @@ export default function App() {
         locale={locale}
         isToday={selectedDay != null && selectedDay === todayDay}
         watched={selectedDay != null ? isWatched(selectedDay) : false}
+        watchedAt={selectedDay != null ? watchedAt(selectedDay) : null}
         rating={selectedDay != null ? rating(selectedDay) : null}
         altTitle={selected ? getAltTitle(selected) : undefined}
         onToggleWatched={

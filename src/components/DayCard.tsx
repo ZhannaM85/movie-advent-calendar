@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { posterUrl } from '../services/tmdb'
 import type { CalendarLocale, ResolvedDay } from '../types/movie'
+import { formatWatchedDate } from '../lib/watchedStorage'
 import { StarRatingDisplay } from './StarRatingDisplay'
 import { WatchedToggle } from './WatchedToggle'
 
@@ -9,6 +10,7 @@ interface DayCardProps {
   locale: CalendarLocale
   isToday: boolean
   watched: boolean
+  watchedAt: string | null
   rating: number | null
   altTitle?: string
   onOpen: () => void
@@ -20,6 +22,7 @@ export function DayCard({
   locale,
   isToday,
   watched,
+  watchedAt,
   rating,
   altTitle,
   onOpen,
@@ -32,6 +35,10 @@ export function DayCard({
     day.entry.tmdbQuery
   const poster = posterUrl(day.movie?.poster_path ?? null, 'w342')
   const year = day.movie?.release_date?.slice(0, 4)
+  const watchedDateLabel =
+    watched && watchedAt
+      ? t('watchedOn', { date: formatWatchedDate(watchedAt, locale, 'short') })
+      : null
 
   return (
     <div
@@ -56,6 +63,7 @@ export function DayCard({
         aria-label={[
           `${t('dayLabel', { day: day.entry.day })}: ${title}`,
           watched ? t('watched') : null,
+          watchedDateLabel,
           watched && rating != null ? t('starRating', { count: rating }) : null,
         ]
           .filter(Boolean)
@@ -98,6 +106,9 @@ export function DayCard({
             <p className="line-clamp-2 text-xs italic text-muted">{altTitle}</p>
           )}
           {year && <p className="text-xs text-muted">{year}</p>}
+          {watchedDateLabel && (
+            <p className="text-xs text-muted">{watchedDateLabel}</p>
+          )}
           {watched && rating != null && (
             <StarRatingDisplay value={rating} className="text-xs text-gold" />
           )}

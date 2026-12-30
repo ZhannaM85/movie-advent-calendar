@@ -1,14 +1,18 @@
 import { useCallback, useState } from 'react'
 import {
   loadUserRatings,
+  loadWatchedDates,
   loadWatchedDays,
+  localIsoDate,
   setDayWatched,
   setUserRating as persistUserRating,
+  setWatchedDate,
 } from '../lib/watchedStorage'
 import type { CalendarLocale } from '../types/movie'
 
 interface LocaleWatchState {
   watched: Set<number>
+  dates: Record<number, string>
   ratings: Record<number, number>
 }
 
@@ -17,6 +21,7 @@ type WatchByLocale = Record<CalendarLocale, LocaleWatchState>
 function loadLocale(locale: CalendarLocale): LocaleWatchState {
   return {
     watched: loadWatchedDays(locale),
+    dates: loadWatchedDates(locale),
     ratings: loadUserRatings(locale),
   }
 }
@@ -37,16 +42,22 @@ export function useWatchedDays(locale: CalendarLocale) {
         const current = prev[locale]
         const makingWatched = !current.watched.has(day)
         const watched = new Set(current.watched)
+        const dates = { ...current.dates }
         const ratings = { ...current.ratings }
 
-        if (makingWatched) watched.add(day)
-        else {
+        if (makingWatched) {
+          watched.add(day)
+          const isoDate = localIsoDate()
+          dates[day] = isoDate
+          setWatchedDate(locale, day, isoDate)
+        } else {
           watched.delete(day)
+          delete dates[day]
           delete ratings[day]
         }
 
         setDayWatched(locale, day, makingWatched)
-        return { ...prev, [locale]: { watched, ratings } }
+        return { ...prev, [locale]: { watched, dates, ratings } }
       })
     },
     [locale],
@@ -71,6 +82,7 @@ export function useWatchedDays(locale: CalendarLocale) {
 
   return {
     isWatched: (day: number) => state.watched.has(day),
+    watchedAt: (day: number) => state.dates[day] ?? null,
     rating: (day: number) => state.ratings[day] ?? null,
     watchedCount: state.watched.size,
     toggleWatched,

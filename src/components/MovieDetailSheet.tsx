@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+import { formatWatchedDate } from '../lib/watchedStorage'
 import { posterUrl, tmdbMovieUrl } from '../services/tmdb'
 import type { CalendarLocale, ResolvedDay } from '../types/movie'
 import { MovieRating } from './MovieRating'
@@ -10,6 +11,7 @@ interface MovieDetailSheetProps {
   locale: CalendarLocale
   isToday?: boolean
   watched?: boolean
+  watchedAt?: string | null
   rating?: number | null
   altTitle?: string
   onToggleWatched?: () => void
@@ -22,6 +24,7 @@ export function MovieDetailSheet({
   locale,
   isToday = false,
   watched = false,
+  watchedAt = null,
   rating = null,
   altTitle,
   onToggleWatched,
@@ -127,6 +130,13 @@ export function MovieDetailSheet({
                 <div>
                   <dt className="inline font-semibold text-ink">{t('rating')}: </dt>
                   <dd className="inline">{day.movie.vote_average.toFixed(1)}</dd>
+                </div>
+              )}
+              {watched && watchedAt && (
+                <div>
+                  <dt className="inline font-semibold text-ink">
+                    {t('watchedOn', { date: formatWatchedDate(watchedAt, locale) })}
+                  </dt>
                 </div>
               )}
             </dl>
