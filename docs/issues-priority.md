@@ -33,3 +33,11 @@ Live: https://zhannam85.github.io/movie-advent-calendar/
 | [#12](https://github.com/ZhannaM85/movie-advent-calendar/issues/12) | ✅ Done | Dim movie card when marked as watched | Watched poster and card copy fade; bauble stays full strength. Confirmed on the device 2026-12-31. |
 | [#13](https://github.com/ZhannaM85/movie-advent-calendar/issues/13) | ✅ Done | Add primitive filter: all / watched / not watched movies | Pill filter above the grid; EN/RU labels. Confirmed on the device 2026-12-31. |
 | [#14](https://github.com/ZhannaM85/movie-advent-calendar/issues/14) | ✅ Done | Toggle to show Russian movie titles on the English calendar | Separate from EN/RU list toggle; uses `displayTitle.ru`. Confirmed on the device 2026-12-31. |
+
+---
+
+## Tier 3 — Live feedback (2026-12-13)
+
+| # | Status | Issue | Notes |
+|---|--------|-------|-------|
+| [#15](https://github.com/ZhannaM85/movie-advent-calendar/issues/15) | ✅ Done | Swap two English calendar cartoons for Silent Night (2021) and Bad Santa (2003) | EN days 19 and 21. Confirmed on the device 2026-12-31. |
