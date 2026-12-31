@@ -32,4 +32,4 @@ Live: https://zhannam85.github.io/movie-advent-calendar/
 | [#11](https://github.com/ZhannaM85/movie-advent-calendar/issues/11) | ✅ Done | Replace Russian calendar with curated New Year list | User list; Irony of Fate on Dec 31 only. Confirmed on the device 2026-12-31. |
 | [#12](https://github.com/ZhannaM85/movie-advent-calendar/issues/12) | ✅ Done | Dim movie card when marked as watched | Watched poster and card copy fade; bauble stays full strength. Confirmed on the device 2026-12-31. |
 | [#13](https://github.com/ZhannaM85/movie-advent-calendar/issues/13) | ✅ Done | Add primitive filter: all / watched / not watched movies | Pill filter above the grid; EN/RU labels. Confirmed on the device 2026-12-31. |
-| [#14](https://github.com/ZhannaM85/movie-advent-calendar/issues/14) | 🔍 Pending validation | Toggle to show Russian movie titles on the English calendar | Separate from EN/RU list toggle; uses `displayTitle.ru`. |
+| [#14](https://github.com/ZhannaM85/movie-advent-calendar/issues/14) | ✅ Done | Toggle to show Russian movie titles on the English calendar | Separate from EN/RU list toggle; uses `displayTitle.ru`. Confirmed on the device 2026-12-31. |
