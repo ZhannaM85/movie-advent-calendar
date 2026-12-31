@@ -49,7 +49,7 @@ Live: https://zhannam85.github.io/movie-advent-calendar/
 | # | Status | Issue | Notes |
 |---|--------|-------|-------|
 | [#16](https://github.com/ZhannaM85/movie-advent-calendar/issues/16) | ✅ Done | Show count of watched and not watched movies | Counts for the active EN/RU calendar; EN/RU labels. Confirmed on the device 2026-12-31. |
-| [#17](https://github.com/ZhannaM85/movie-advent-calendar/issues/17) | 🔍 Pending validation | Add an option to rate watched movies | Optional 1–5 stars; distinct from TMDB rating; localStorage per locale. |
+| [#17](https://github.com/ZhannaM85/movie-advent-calendar/issues/17) | ✅ Done | Add an option to rate watched movies | Optional 1–5 stars; distinct from TMDB rating; localStorage per locale. Confirmed on the device 2026-12-31. |
 | [#18](https://github.com/ZhannaM85/movie-advent-calendar/issues/18) | 🔍 Pending validation | Add the date when a movie was watched | Records the local date on mark-watched; no invented date for older watches. |
 | [#19](https://github.com/ZhannaM85/movie-advent-calendar/issues/19) | ✅ Done | Replace December 18 A Christmas Menu with Die Hard (1988) | EN day 18. Confirmed on the device 2026-12-31. |
 
