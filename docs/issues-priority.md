@@ -41,3 +41,12 @@ Live: https://zhannam85.github.io/movie-advent-calendar/
 | # | Status | Issue | Notes |
 |---|--------|-------|-------|
 | [#15](https://github.com/ZhannaM85/movie-advent-calendar/issues/15) | ✅ Done | Swap two English calendar cartoons for Silent Night (2021) and Bad Santa (2003) | EN days 19 and 21. Confirmed on the device 2026-12-31. |
+
+---
+
+## Tier 4 — Live feedback (2026-12-26)
+
+| # | Status | Issue | Notes |
+|---|--------|-------|-------|
+| [#19](https://github.com/ZhannaM85/movie-advent-calendar/issues/19) | ✅ Done | Replace December 18 A Christmas Menu with Die Hard (1988) | EN day 18. Confirmed on the device 2026-12-31. |
+
